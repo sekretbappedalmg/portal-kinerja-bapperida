@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pengukuran Kinerja — BAPPERIDA Lamongan 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0f1f3d; --navy-mid:#1a3260; --blue:#1e4fd8; --blue-light:#3a6ff4;
+  --accent:#f59e0b; --accent-light:#fcd34d; --green:#10b981; --red:#ef4444;
+  --orange:#f97316; --gray-50:#f8fafc; --gray-100:#f1f5f9; --gray-200:#e2e8f0;
+  --gray-400:#94a3b8; --gray-600:#475569; --gray-800:#1e293b; --white:#ffffff;
+  --shadow:0 4px 24px rgba(15,31,61,.10); --shadow-lg:0 8px 40px rgba(15,31,61,.15);
+  --radius:14px; --radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--gray-50);color:var(--gray-800);min-height:100vh;}
+
+/* ── SPLASH SCREEN ── */
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,var(--navy) 0%,#1a3260 60%,#1a4080 100%);z-index:1000;display:flex;align-items:center;justify-content:center;}
+.splash-card{background:white;border-radius:20px;padding:40px 48px;width:90%;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center;}
+.splash-logo{width:64px;height:64px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px;}
+.splash-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.splash-sub{font-size:13px;color:var(--gray-400);margin-bottom:28px;}
+.splash-divider{height:1px;background:var(--gray-100);margin:20px 0;}
+.splash-form-label{font-size:12px;font-weight:600;color:var(--gray-600);text-align:left;display:block;margin-bottom:6px;}
+.splash-select{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--gray-800);background:white;outline:none;cursor:pointer;margin-bottom:14px;}
+.splash-select:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(58,111,244,.1);}
+.splash-tw-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.splash-tw-btn{padding:12px;border:1.5px solid var(--gray-200);border-radius:10px;background:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .2s;}
+.splash-tw-btn:hover{border-color:var(--blue-light);color:var(--blue);}
+.splash-tw-btn.sel{background:var(--blue);border-color:var(--blue);color:white;}
+.splash-btn{width:100%;padding:14px;background:var(--blue);color:white;border:none;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;}
+.splash-btn:hover{background:var(--blue-light);transform:translateY(-1px);}
+.splash-btn:disabled{background:var(--gray-200);color:var(--gray-400);transform:none;cursor:not-allowed;}
+.splash-admin-link{font-size:12px;color:var(--gray-400);margin-top:14px;cursor:pointer;}
+.splash-admin-link:hover{color:var(--blue);}
+
+/* ── HEADER ── */
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 60%,#1a4080 100%);color:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.25);}
+.header-inner{max-width:1400px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:14px;}
+.header-logo{width:40px;height:40px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.header-title{flex:1;}
+.header-title h1{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;}
+.header-title p{font-size:11px;opacity:.65;margin-top:1px;}
+.header-user{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px;cursor:pointer;}
+.header-user:hover{background:rgba(255,255,255,.2);}
+.nav-tabs{background:var(--navy-mid);border-top:1px solid rgba(255,255,255,.08);}
+.nav-tabs-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;}
+.nav-tab{padding:11px 20px;color:rgba(255,255,255,.55);font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.nav-tab:hover{color:rgba(255,255,255,.85);}
+.nav-tab.active{color:white;border-bottom-color:var(--accent);}
+
+/* ── MAIN ── */
+main{max-width:1400px;margin:0 auto;padding:28px 32px;}
+.page{display:none;} .page.active{display:block;}
+.section-title{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.section-sub{color:var(--gray-600);font-size:13px;margin-bottom:22px;}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:white;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border-top:4px solid transparent;}
+.stat-card.blue{border-top-color:var(--blue);} .stat-card.green{border-top-color:var(--green);}
+.stat-card.orange{border-top-color:var(--orange);} .stat-card.accent{border-top-color:var(--accent);}
+.stat-label{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.stat-value{font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:var(--gray-800);}
+.stat-sub{font-size:11px;color:var(--gray-400);margin-top:4px;}
+
+/* ── CARD ── */
+.card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;}
+.card-header{padding:16px 22px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.card-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:7px;}
+.card-body{padding:22px;}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-grid.cols-3{grid-template-columns:1fr 1fr 1fr;} .form-grid.cols-1{grid-template-columns:1fr;}
+.form-full{grid-column:1/-1;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-label{font-size:12px;font-weight:600;color:var(--gray-600);display:flex;align-items:center;gap:4px;}
+.form-label .req{color:var(--red);}
+.helper-text{font-size:11px;color:var(--gray-400);margin-top:2px;}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:9px 13px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--gray-800);background:white;transition:border-color .2s,box-shadow .2s;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(58,111,244,.1);}
+textarea{resize:vertical;min-height:80px;} select{cursor:pointer;}
+
+/* ── TW CHECKBOXES ── */
+.tw-checkbox-group{display:flex;gap:8px;flex-wrap:wrap;}
+.tw-checkbox{display:flex;align-items:center;gap:6px;padding:7px 14px;border:1.5px solid var(--gray-200);border-radius:20px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--gray-600);transition:all .2s;user-select:none;}
+.tw-checkbox:hover{border-color:var(--blue-light);color:var(--blue);}
+.tw-checkbox.checked{background:var(--blue);border-color:var(--blue);color:white;}
+.tw-checkbox input{display:none;}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 20px;border:none;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary{background:var(--blue);color:white;} .btn-primary:hover{background:var(--blue-light);transform:translateY(-1px);}
+.btn-secondary{background:var(--gray-100);color:var(--gray-600);} .btn-secondary:hover{background:var(--gray-200);}
+.btn-accent{background:var(--accent);color:var(--navy);} .btn-accent:hover{background:var(--accent-light);}
+.btn-danger{background:#fef2f2;color:var(--red);} .btn-danger:hover{background:#fee2e2;}
+.btn-success{background:#dcfce7;color:#166534;} .btn-success:hover{background:#bbf7d0;}
+.btn-warn{background:#fffbeb;color:#92400e;} .btn-warn:hover{background:#fef9c3;}
+.btn-sm{padding:5px 12px;font-size:11.5px;}
+.btn-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge-green{background:#dcfce7;color:#166534;} .badge-yellow{background:#fef9c3;color:#854d0e;}
+.badge-red{background:#fee2e2;color:#991b1b;} .badge-blue{background:#dbeafe;color:#1e40af;}
+.badge-gray{background:var(--gray-100);color:var(--gray-600);}
+
+/* ── PROGRESS ── */
+.progress-wrap{background:var(--gray-100);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar{height:100%;border-radius:99px;transition:width .6s ease;}
+.progress-bar.green{background:var(--green);} .progress-bar.orange{background:var(--orange);}
+.progress-bar.red{background:var(--red);} .progress-bar.blue{background:var(--blue);}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{background:var(--gray-50);padding:10px 13px;text-align:left;font-size:11px;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--gray-200);white-space:nowrap;}
+td{padding:12px 13px;border-bottom:1px solid var(--gray-100);vertical-align:top;}
+tr:last-child td{border-bottom:none;} tr:hover td{background:var(--gray-50);}
+
+/* ── ALERT ── */
+.alert{padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;display:flex;align-items:flex-start;gap:9px;margin-bottom:16px;}
+.alert-info{background:#eff6ff;color:#1e40af;border-left:4px solid var(--blue);}
+.alert-success{background:#f0fdf4;color:#166534;border-left:4px solid var(--green);}
+.alert-warning{background:#fffbeb;color:#92400e;border-left:4px solid var(--accent);}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
+.filter-bar select,.filter-bar input{min-width:150px;flex:1;max-width:240px;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,31,61,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:18px;width:90%;max-width:760px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .25s ease;}
+.modal-wide{max-width:1100px;}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-header{padding:20px 26px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--navy);}
+.modal-close{width:30px;height:30px;background:var(--gray-100);border:none;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--gray-600);}
+.modal-close:hover{background:var(--gray-200);}
+.modal-body{padding:22px 26px;}
+.modal-footer{padding:14px 26px 20px;border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end;gap:9px;}
+
+/* ── UPLOAD ── */
+.upload-area{border:2px dashed var(--gray-200);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;color:var(--gray-400);font-size:13px;transition:all .2s;}
+.upload-area:hover{border-color:var(--blue-light);color:var(--blue);}
+.upload-area input[type=file]{display:none;}
+.uploaded-files{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px;}
+.file-chip{background:var(--gray-100);border-radius:6px;padding:5px 10px;font-size:11.5px;display:flex;align-items:center;gap:5px;}
+.file-chip button{background:none;border:none;cursor:pointer;color:var(--gray-400);} .file-chip button:hover{color:var(--red);}
+
+/* ── IKU ITEM ── */
+.iku-list{display:flex;flex-direction:column;gap:12px;}
+.iku-item{border:1.5px solid var(--gray-200);border-radius:var(--radius);overflow:hidden;}
+.iku-item-header{padding:12px 16px;background:var(--gray-50);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.iku-item-title{font-weight:700;font-size:13.5px;color:var(--navy);}
+.iku-item-body{padding:14px 16px;}
+
+/* ── PEJABAT CARD ── */
+.pejabat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;}
+.pejabat-card{background:white;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:all .2s;border:2px solid transparent;}
+.pejabat-card:hover{border-color:var(--blue-light);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.pejabat-avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;flex-shrink:0;}
+.pejabat-name{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:1px;}
+.pejabat-jabatan{font-size:11.5px;color:var(--gray-400);margin-bottom:10px;}
+.pejabat-stats{display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--gray-100);}
+.pejabat-stat{flex:1;text-align:center;}
+.pejabat-stat .val{font-size:17px;font-weight:800;color:var(--navy);font-family:'Sora',sans-serif;}
+.pejabat-stat .lbl{font-size:10px;color:var(--gray-400);}
+
+/* ── TW SELECTOR ── */
+.tw-selector{display:flex;background:var(--gray-100);border-radius:10px;padding:4px;gap:4px;width:fit-content;margin-bottom:22px;}
+.tw-btn{padding:7px 18px;border:none;background:transparent;border-radius:7px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--gray-600);transition:all .2s;}
+.tw-btn.active{background:white;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.1);}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:50px 20px;color:var(--gray-400);}
+.empty-state .icon{font-size:44px;margin-bottom:12px;}
+.empty-state p{font-size:13.5px;line-height:1.6;}
+
+/* ── INLINE EDIT ── */
+.inline-edit-wrap{display:flex;align-items:center;gap:6px;}
+.inline-edit-wrap input{padding:5px 9px;font-size:13px;border:1.5px solid var(--blue-light);border-radius:6px;width:200px;}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--navy);color:white;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:all .3s ease;pointer-events:none;max-width:320px;}
+
+/* ══ PRINT ══ */
+@media print{
+  body>*:not(#printWin){display:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ SPLASH / LOGIN ══════════ -->
+<div id="splash">
+  <div class="splash-card">
+    <div class="splash-logo">📊</div>
+    <div class="splash-title">Portal Pengukuran Kinerja</div>
+    <div class="splash-sub">BAPPERIDA Kabupaten Lamongan — Tahun 2026</div>
+
+    <label class="splash-form-label">Pilih Nama Pejabat</label>
+    <select class="splash-select" id="splashPejabat" onchange="onSplashPejabatChange()">
+      <option value="">-- Pilih Pejabat --</option>
+    </select>
+
+    <label class="splash-form-label">Pilih Triwulan yang Akan Diinput</label>
+    <div class="splash-tw-row" id="splashTWRow">
+      <button class="splash-tw-btn" onclick="setSplashTW(this,'TW I')">TW I<br><small style="font-weight:400;opacity:.7">Jan – Mar</small></button>
+      <button class="splash-tw-btn" onclick="setSplashTW(this,'TW II')">TW II<br><small style="font-weight:400;opacity:.7">Apr – Jun</small></button>
+      <button class="splash-tw-btn" onclick="setSplashTW(this,'TW III')">TW III<br><small style="font-weight:400;opacity:.7">Jul – Sep</small></button>
+      <button class="splash-tw-btn" onclick="setSplashTW(this,'TW IV')">TW IV<br><small style="font-weight:400;opacity:.7">Okt – Des</small></button>
+    </div>
+
+    <button class="splash-btn" id="splashMasukBtn" onclick="masukPortal()" disabled>Masuk Portal ➜</button>
+    <div class="splash-admin-link" onclick="masukAdmin()">⚙️ Masuk sebagai Admin / Pimpinan</div>
+  </div>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header id="mainHeader" style="display:none">
+  <div class="header-inner">
+    <div class="header-logo">📊</div>
+    <div class="header-title">
+      <h1>Portal Pengukuran Kinerja Pejabat</h1>
+      <p>BAPPERIDA Kabupaten Lamongan — 2026</p>
+    </div>
+    <div class="header-user" onclick="keluarPortal()" title="Klik untuk keluar / ganti pejabat">
+      <span id="headerUserName">—</span>
+      <span style="opacity:.6">|</span>
+      <span id="headerTWName" style="background:rgba(255,255,255,.15);border-radius:10px;padding:2px 8px;">—</span>
+      <span style="font-size:10px;opacity:.6">⬅ keluar</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tabs-inner" id="navTabsInner">
+      <div class="nav-tab active" onclick="showPage('dashboard')">📈 Dashboard</div>
+      <div class="nav-tab" onclick="showPage('pejabat')">👥 Pejabat</div>
+      <div class="nav-tab input-tab" onclick="showPage('input')">✏️ Input Capaian</div>
+      <div class="nav-tab" onclick="showPage('rekap')">📋 Rekap</div>
+      <div class="nav-tab admin-tab" onclick="showPage('master')" style="display:none">⚙️ Master Data</div>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent" style="display:none">
+
+  <!-- ══ DASHBOARD ══ -->
+  <div id="page-dashboard" class="page active">
+    <div class="section-title">Dashboard Kinerja 2026</div>
+    <p class="section-sub">Ringkasan capaian kinerja seluruh pejabat berdasarkan triwulan terpilih.</p>
+    <div class="tw-selector">
+      <button class="tw-btn active" onclick="setActiveTW(this,'TW I')">TW I</button>
+      <button class="tw-btn" onclick="setActiveTW(this,'TW II')">TW II</button>
+      <button class="tw-btn" onclick="setActiveTW(this,'TW III')">TW III</button>
+      <button class="tw-btn" onclick="setActiveTW(this,'TW IV')">TW IV</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card blue"><div class="stat-label">Total Pejabat</div><div class="stat-value" id="statTotal">0</div><div class="stat-sub">Terdaftar</div></div>
+      <div class="stat-card green"><div class="stat-label">Sudah Input</div><div class="stat-value" id="statSudah">0</div><div class="stat-sub">Capaian dilaporkan</div></div>
+      <div class="stat-card orange"><div class="stat-label">Belum Input</div><div class="stat-value" id="statBelum">0</div><div class="stat-sub">Menunggu</div></div>
+      <div class="stat-card accent"><div class="stat-label">Rata-rata Capaian</div><div class="stat-value" id="statCapaian">—</div><div class="stat-sub">Seluruh pejabat</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📊 Status Capaian per Pejabat</span>
+        <span id="dashTWLabel" class="badge badge-blue">TW I</span>
+      </div>
+      <div class="card-body" style="padding:0"><div id="dashboardTable"><div class="empty-state"><div class="icon">📂</div><p>Memuat...</p></div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ PEJABAT ══ -->
+  <div id="page-pejabat" class="page">
+    <div class="section-title">Daftar Pejabat</div>
+    <p class="section-sub">Klik kartu pejabat untuk melihat detail perjanjian kinerja dan realisasi per triwulan.</p>
+    <div style="margin-bottom:18px" id="addPejabatBtnWrap">
+      <button class="btn btn-primary" onclick="openModal('modalTambahPejabat')">➕ Tambah Pejabat</button>
+    </div>
+    <div class="pejabat-grid" id="pejabatGrid"><div class="empty-state" style="grid-column:1/-1"><div class="icon">👤</div><p>Memuat...</p></div></div>
+  </div>
+
+  <!-- ══ INPUT CAPAIAN ══ -->
+  <div id="page-input" class="page">
+    <div class="section-title">Input Capaian Kinerja</div>
+    <p class="section-sub" id="inputSubTitle">Melaporkan realisasi kinerja sesuai perjanjian kinerja.</p>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🔍 Pilih Pejabat & Triwulan</span></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Pilih Pejabat <span class="req">*</span></label>
+            <select id="inputSelectPejabat" onchange="loadInputForm()">
+              <option value="">-- Pilih Pejabat --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Triwulan Pelaporan <span class="req">*</span></label>
+            <select id="inputSelectTW" onchange="loadInputForm()">
+              <option value="TW I">TW I (Januari – Maret)</option>
+              <option value="TW II">TW II (April – Juni)</option>
+              <option value="TW III">TW III (Juli – September)</option>
+              <option value="TW IV">TW IV (Oktober – Desember)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="inputFormWrap" style="display:none">
+      <div class="alert alert-info">ℹ️ Isian realisasi hanya untuk IKU yang periode targetnya <strong>mencakup triwulan ini</strong>.</div>
+      <div id="ikuFormList" class="iku-list"></div>
+      <div class="card" style="margin-top:18px">
+        <div class="card-header"><span class="card-title">📎 Bukti Dukung & Catatan</span></div>
+        <div class="card-body">
+          <div class="form-group" style="margin-bottom:14px">
+            <label class="form-label">Catatan / Kendala Umum</label>
+            <textarea id="inputCatatanUmum" placeholder="Catatan umum, kendala, rencana tindak lanjut..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="buktiLinkLabel">Link Bukti Dukung</label>
+            <input type="text" id="inputBuktiLink" placeholder="https://drive.google.com/...">
+            <p class="helper-text" id="buktiLinkHelper">Masukkan link Google Drive atau platform lain yang berisi dokumen bukti dukung.</p>
+          </div>
+          <div class="form-group" style="margin-top:12px">
+            <label class="form-label">Upload File (Opsional)</label>
+            <div class="upload-area" onclick="document.getElementById('inputFileUpload').click()">
+              <input type="file" id="inputFileUpload" multiple onchange="handleFileUpload(event)">
+              <div style="font-size:26px;margin-bottom:5px">📁</div>
+              <p>Klik atau drag & drop file</p>
+              <p style="font-size:11px;margin-top:3px;color:var(--gray-400)">PDF, Word, Excel, Gambar</p>
+            </div>
+            <div class="uploaded-files" id="uploadedFilesList"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+        <div id="inputPrintBtnWrap" style="display:none">
+          <button class="btn btn-success" onclick="printFromInput()">🖨️ Cetak Dokumen</button>
+        </div>
+        <button class="btn btn-secondary" onclick="document.getElementById('inputFormWrap').style.display='none';document.getElementById('inputPrintBtnWrap').style.display='none'">Batal</button>
+        <button class="btn btn-accent" onclick="simpanCapaian()">💾 Simpan Capaian</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ REKAP ══ -->
+  <div id="page-rekap" class="page">
+    <div class="section-title">Rekap & Laporan</div>
+    <p class="section-sub">Rekapitulasi capaian kinerja seluruh pejabat.</p>
+    <div class="filter-bar">
+      <select id="rekapSelectTW" onchange="renderRekap()">
+        <option value="">Semua TW</option>
+        <option value="TW I">TW I</option><option value="TW II">TW II</option>
+        <option value="TW III">TW III</option><option value="TW IV">TW IV</option>
+      </select>
+      <select id="rekapSelectPejabat" onchange="renderRekap()"><option value="">Semua Pejabat</option></select>
+      <select id="rekapSelectStatus" onchange="renderRekap()">
+        <option value="">Semua Status</option>
+        <option value="tercapai">Tercapai (≥100%)</option>
+        <option value="hampir">Hampir (80–99%)</option>
+        <option value="kurang">Kurang (&lt;80%)</option>
+        <option value="belum">Belum Input</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="exportCSV()">⬇️ Export CSV</button>
+    </div>
+    <div class="card">
+      <div class="card-body" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Pejabat</th><th>Sasaran Strategis</th><th>IKU</th><th>Satuan</th><th>Target</th><th>TW</th><th>Realisasi</th><th>% Capaian</th><th>Status</th><th>Kendala</th></tr></thead>
+            <tbody id="rekapTableBody"><tr><td colspan="11" style="text-align:center;padding:40px;color:var(--gray-400)">Memuat...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MASTER DATA ══ -->
+  <div id="page-master" class="page">
+    <div class="section-title">Master Data</div>
+    <p class="section-sub">Kelola data pejabat dan IKU. Hanya dapat diakses oleh Admin.</p>
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-header"><span class="card-title">👤 Tambah Pejabat Baru</span></div>
+      <div class="card-body">
+        <div class="form-grid" style="margin-bottom:14px">
+          <div class="form-group"><label class="form-label">Nama <span class="req">*</span></label><input type="text" id="masterNama" placeholder="Nama lengkap + gelar"></div>
+          <div class="form-group"><label class="form-label">Jabatan <span class="req">*</span></label><input type="text" id="masterJabatan" placeholder="Jabatan / eselon"></div>
+          <div class="form-group"><label class="form-label">NIP</label><input type="text" id="masterNIP" placeholder="NIP"></div>
+          <div class="form-group"><label class="form-label">Pangkat / Golongan</label><input type="text" id="masterPangkat" placeholder="Contoh: Pembina, IV/a"></div>
+          <div class="form-group"><label class="form-label">Unit / Bidang</label><input type="text" id="masterUnit" placeholder="Unit kerja"></div>
+          <div class="form-group"><label class="form-label">Atasan Langsung</label><select id="masterAtasan"><option value="">-- Tidak ada --</option></select></div>
+        </div>
+        <button class="btn btn-primary" onclick="tambahPejabat()">➕ Tambah Pejabat</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📋 Daftar Pejabat & IKU</span>
+        <button class="btn btn-secondary btn-sm" onclick="renderMasterList()">🔄 Refresh</button>
+      </div>
+      <div class="card-body" style="padding:0"><div id="masterList"></div></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══ MODAL: TAMBAH PEJABAT ══ -->
+<div class="modal-overlay" id="modalTambahPejabat">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">👤 Tambah Pejabat</span><button class="modal-close" onclick="closeModal('modalTambahPejabat')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="form-group"><label class="form-label">Nama <span class="req">*</span></label><input type="text" id="m_nama" placeholder="Nama lengkap + gelar"></div>
+        <div class="form-group"><label class="form-label">Jabatan <span class="req">*</span></label><input type="text" id="m_jabatan" placeholder="Jabatan"></div>
+        <div class="form-group"><label class="form-label">NIP</label><input type="text" id="m_nip" placeholder="NIP"></div>
+        <div class="form-group"><label class="form-label">Pangkat / Golongan</label><input type="text" id="m_pangkat" placeholder="Pembina, IV/a"></div>
+        <div class="form-group"><label class="form-label">Unit / Bidang</label><input type="text" id="m_unit" placeholder="Unit kerja"></div>
+        <div class="form-group"><label class="form-label">Atasan Langsung</label><select id="m_atasan"><option value="">-- Tidak ada --</option></select></div>
+      </div>
+      <button class="btn btn-accent" onclick="tambahPejabatModal()">➕ Tambah</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: TAMBAH / EDIT IKU ══ -->
+<div class="modal-overlay" id="modalIKU">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalIKUTitle">📋 IKU</span>
+      <button class="modal-close" onclick="closeModal('modalIKU')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ikuPejabatId">
+      <input type="hidden" id="ikuEditId">
+      <div class="form-grid cols-1" style="margin-bottom:12px">
+        <div class="form-group"><label class="form-label">Sasaran Strategis <span class="req">*</span></label><input type="text" id="ikuSasaran" placeholder="Sasaran strategis"></div>
+        <div class="form-group"><label class="form-label">Nama IKU <span class="req">*</span></label><input type="text" id="ikuNama" placeholder="Nama indikator kinerja utama"></div>
+      </div>
+      <div class="form-grid" style="margin-bottom:12px">
+        <div class="form-group"><label class="form-label">Target Tahunan <span class="req">*</span></label><input type="number" id="ikuTarget" step="0.01" placeholder="Nilai target"></div>
+        <div class="form-group"><label class="form-label">Satuan <span class="req">*</span></label><input type="text" id="ikuSatuan" placeholder="%, dokumen, kegiatan..."></div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label class="form-label">Periode Target <span class="req">*</span></label>
+        <div class="tw-checkbox-group" style="margin-top:7px" id="periodeCheckboxGroup">
+          <button type="button" class="tw-checkbox" data-tw="TW I" onclick="toggleTWBtn(this)">TW I</button>
+          <button type="button" class="tw-checkbox" data-tw="TW II" onclick="toggleTWBtn(this)">TW II</button>
+          <button type="button" class="tw-checkbox" data-tw="TW III" onclick="toggleTWBtn(this)">TW III</button>
+          <button type="button" class="tw-checkbox" data-tw="TW IV" onclick="toggleTWBtn(this)">TW IV</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:4px">
+        <label class="form-label">Jenis Pengukuran</label>
+        <select id="ikuJenis">
+          <option value="kumulatif">Kumulatif (target bertambah tiap TW)</option>
+          <option value="titikakhir">Titik Akhir (diukur di TW terakhir)</option>
+          <option value="manual">Manual per Triwulan (atur sendiri)</option>
+          <option value="rata-rata">Rata-rata Periodik</option>
+        </select>
+      </div>
+      <div id="targetPerTWWrap" style="display:none"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modalIKU')">Batal</button>
+      <button class="btn btn-primary" onclick="simpanIKU()">💾 Simpan IKU</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: EDIT PEJABAT ══ -->
+<div class="modal-overlay" id="modalEditPejabat">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">✏️ Edit Data Pejabat</span><button class="modal-close" onclick="closeModal('modalEditPejabat')">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="editPejabatId">
+      <div class="alert alert-warning">⚠️ Perubahan nama akan mempengaruhi seluruh tampilan. Gunakan fitur ini untuk pergantian pejabat.</div>
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="form-group"><label class="form-label">Nama <span class="req">*</span></label><input type="text" id="ep_nama"></div>
+        <div class="form-group"><label class="form-label">Jabatan <span class="req">*</span></label><input type="text" id="ep_jabatan"></div>
+        <div class="form-group"><label class="form-label">NIP</label><input type="text" id="ep_nip"></div>
+        <div class="form-group"><label class="form-label">Pangkat / Golongan</label><input type="text" id="ep_pangkat"></div>
+        <div class="form-group"><label class="form-label">Unit / Bidang</label><input type="text" id="ep_unit"></div>
+        <div class="form-group"><label class="form-label">Atasan Langsung</label><select id="ep_atasan"><option value="">-- Tidak ada --</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modalEditPejabat')">Batal</button>
+      <button class="btn btn-primary" onclick="simpanEditPejabat()">💾 Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: DETAIL PEJABAT ══ -->
+<div class="modal-overlay" id="modalDetailPejabat">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <span class="modal-title" id="detailPejabatTitle">Detail</span>
+      <div style="display:flex;gap:7px;align-items:center">
+        <button class="btn btn-success btn-sm" onclick="printPejabat(currentDetailId)">🖨️ Cetak</button>
+        <button class="modal-close" onclick="closeModal('modalDetailPejabat')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="detailPejabatBody"></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: PRINT ══ -->
+<div class="modal-overlay" id="modalPrint">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <span class="modal-title">🖨️ Preview Cetak — Pengukuran Kinerja</span>
+      <div style="display:flex;gap:7px;align-items:center">
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="font-size:12px;font-weight:600;color:var(--gray-600);">Tanggal:</label>
+          <input type="date" id="printTanggal" style="width:160px;padding:6px 10px;font-size:12px;border:1.5px solid var(--gray-200);border-radius:6px;">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="doPrint()">🖨️ Print</button>
+        <button class="modal-close" onclick="closeModal('modalPrint')">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info" style="margin-bottom:14px">💡 Sesuaikan tanggal, lalu klik <strong>Print</strong>. Gunakan orientasi <strong>Landscape</strong>, ukuran <strong>A4</strong>.</div>
+      <div id="printPreviewContent" style="font-family:Arial,sans-serif;font-size:10pt;color:#000;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOADING OVERLAY ══ -->
+<div id="loadingOverlay" style="display:none;position:fixed;inset:0;background:rgba(15,31,61,.75);z-index:2000;align-items:center;justify-content:center;flex-direction:column;gap:16px">
+  <div style="width:48px;height:48px;border:5px solid rgba(255,255,255,.2);border-top-color:#f59e0b;border-radius:50%;animation:spin .8s linear infinite"></div>
+  <div id="loadingMsg" style="color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:600">Memuat data...</div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+//  DATA PK 2026
+// ══════════════════════════════════════
+const PK_DATA_2026 = [
+  { id:'pk_kepala', nama:'Dr. SUJARWO, S.T., M.M.', jabatan:'Kepala BAPPERIDA', unit:'BAPPERIDA Kabupaten Lamongan', nip:'197409302001121005', pangkat:'Pembina Utama Muda, IV/c', atasanId:null, atasanNama:'Dr. H. YUHRONUR EFENDI, M.B.A., M.EK.', atasanJabatan:'Bupati Lamongan', atasanNIP:'', atasanPangkat:'',
+    ikuList:[
+      {id:'iku_k1',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan',nama:'Persentase Indikator Kinerja RPJMD Yang Tercapai',target:83.33,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_k2',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan',nama:'Persentase Indikator Program Perangkat Daerah yang Tercapai',target:87.91,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_k3',sasaran:'Meningkatnya Pemanfaatan Hasil Penelitian/Pengembangan sebagai Rekomendasi Kebijakan yang Inovatif',nama:'Persentase Rekomendasi Kebijakan Pembangunan Daerah yang dijadikan sebagai landasan implementasi pembangunan daerah',target:26.67,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_k4',sasaran:'Meningkatnya Akuntabilitas Kinerja dan Pelayanan Publik Perangkat Daerah',nama:'Nilai SAKIP Bapperida',target:92.16,satuan:'nilai',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_k5',sasaran:'Meningkatnya Akuntabilitas Kinerja dan Pelayanan Publik Perangkat Daerah',nama:'Nilai IKM',target:88.65,satuan:'nilai',periodeTarget:['TW II','TW IV'],jenis:'rata-rata'},
+      {id:'iku_k6',sasaran:'Meningkatnya Akuntabilitas Kinerja dan Pelayanan Publik Perangkat Daerah',nama:'Nilai Manajemen Risiko',target:82.59,satuan:'nilai',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_sekretaris', nama:'ERWIN NURDIANSAH, S.E, M.M', jabatan:'Sekretaris BAPPERIDA', unit:'Sekretariat', nip:'197607062003121007', pangkat:'Pembina Tingkat I, IV/b', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_s1',sasaran:'Meningkatnya Kualitas Manajemen Internal Perangkat Daerah',nama:'Persentase Pelayanan Internal Perangkat Daerah yang Tersedia dengan Baik',target:90,satuan:'%',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_s2',sasaran:'Meningkatnya Kualitas Manajemen Internal Perangkat Daerah',nama:'Prosentase Dokumen Perencanaan, Penganggaran dan Evaluasi yang Selaras dan Berkualitas',target:100,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kabid_ppm', nama:"RIRIN NUR'AINI, SE., MM.", jabatan:'Kepala Bidang Pemerintahan dan Pembangunan Manusia', unit:'Bidang Pemerintahan dan Pembangunan Manusia', nip:'197604271998032003', pangkat:'Pembina, IV/a', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_ppm1',sasaran:'Meningkatnya Kualitas Perencanaan Pembangunan Sektoral Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',nama:'Prosentase Dokumen Perencanaan Perangkat Daerah Yang Selaras dan Berorientasi Hasil Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',target:98.40,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ppm2',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',nama:'Prosentase Indikator Kinerja RPJMD yang Tercapai Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',target:91.67,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ppm3',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',nama:'Prosentase Indikator Program PD yang Tercapai Lingkup Mitra Bidang Pemerintahan dan Pembangunan Manusia',target:88.50,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kabid_psda', nama:'AKHMAD IMAM AMROZI, S.E., M.S.A', jabatan:'Kepala Bidang Perekonomian Dan Sumber Daya Alam', unit:'Bidang Perekonomian dan SDA', nip:'198605032010011008', pangkat:'Penata Tingkat I, III/d', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_sda1',sasaran:'Meningkatnya Kualitas Perencanaan Pembangunan Sektoral Lingkup Mitra Bidang Perekonomian dan SDA',nama:'Prosentase Dokumen Perencanaan Perangkat Daerah Yang Selaras dan Berorientasi Hasil Lingkup Mitra Bidang Perekonomian dan SDA',target:98.40,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_sda2',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Perekonomian dan SDA',nama:'Prosentase Indikator Kinerja RPJMD yang Tercapai Lingkup Mitra Bidang Perekonomian dan SDA',target:76.92,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_sda3',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Perekonomian dan SDA',nama:'Prosentase Indikator Program PD yang Tercapai Lingkup Mitra Bidang Perekonomian dan SDA',target:87.95,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kabid_ik', nama:'FADHIN MUZAMIL, S.T', jabatan:'Kepala Bidang Infrastruktur dan Kewilayahan', unit:'Bidang Infrastruktur dan Kewilayahan', nip:'198311162011011010', pangkat:'Penata Tingkat I, III/d', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_ik1',sasaran:'Meningkatnya Kualitas Perencanaan Pembangunan Sektoral Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',nama:'Prosentase Dokumen Perencanaan Perangkat Daerah Yang Selaras dan Berorientasi Hasil Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',target:98.40,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ik2',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',nama:'Prosentase Indikator Kinerja RPJMD yang Tercapai Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',target:80.00,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ik3',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',nama:'Prosentase Indikator Program PD yang Tercapai Lingkup Mitra Bidang Infrastruktur dan Kewilayahan',target:88.64,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kabid_ppe', nama:'NOER CHAMID, S.Si, M.Si', jabatan:'Kepala Bidang Perencanaan, Pengendalian dan Evaluasi', unit:'Bidang Perencanaan, Pengendalian dan Evaluasi', nip:'197901092006041012', pangkat:'Pembina, IV/a', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_ppe1',sasaran:'Meningkatnya Kualitas Perencanaan Pembangunan Daerah',nama:'Prosentase Dokumen Perencanaan, Pengendalian dan Evaluasi Tepat Waktu',target:100,satuan:'%',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_ppe2',sasaran:'Meningkatnya Kualitas Perencanaan Pembangunan Sektoral Lingkup Mitra Bidang Perencanaan, Pengendalian dan Evaluasi',nama:'Prosentase Dokumen Perencanaan Perangkat Daerah Yang Selaras dan Berorientasi Hasil Lingkup Mitra Bidang Perencanaan, Pengendalian dan Evaluasi',target:98.40,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ppe3',sasaran:'Meningkatnya Kinerja Perencanaan Pembangunan Lingkup Mitra Bidang Perencanaan, Pengendalian dan Evaluasi',nama:'Prosentase Indikator Program PD yang Tercapai Lingkup Mitra Bidang Perencanaan, Pengendalian dan Evaluasi',target:88.14,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kabid_ri', nama:'BENNY APRILIAN NIRWANSYAH, S.STP., MM', jabatan:'Kepala Bidang Riset Dan Inovasi', unit:'Bidang Riset dan Inovasi', nip:'199204152015071001', pangkat:'Penata Tingkat I, III/d', atasanId:'pk_kepala', atasanNama:'Dr. SUJARWO, S.T., M.M.', atasanJabatan:'Kepala BAPPERIDA Kabupaten Lamongan', atasanNIP:'197409302001121005', atasanPangkat:'Pembina Utama Muda',
+    ikuList:[
+      {id:'iku_ri1',sasaran:'Meningkatnya Penelitian dan Pengembangan yang Berdasarkan Permasalahan dan Isu Strategis Daerah',nama:'Prosentase Penelitian/Pengembangan yang Dihasilkan Berdasarkan Permasalahan dan Isu Strategis',target:100,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+      {id:'iku_ri2',sasaran:'Meningkatnya Penelitian dan Pengembangan yang Berdasarkan Permasalahan dan Isu Strategis Daerah',nama:'Jumlah Naskah yang Dipublikasikan pada Jurnal Ilmiah',target:14,satuan:'Publikasi',periodeTarget:['TW IV'],jenis:'kumulatif'},
+      {id:'iku_ri3',sasaran:'Meningkatnya Pemanfaatan Inovasi Daerah dalam Pembangunan',nama:'Rasio Produk Inovasi yang dimanfaatkan Pemerintah, Masyarakat, Industri dan Badan Usaha di Daerah',target:79.49,satuan:'%',periodeTarget:['TW IV'],jenis:'titikakhir'},
+    ]},
+  { id:'pk_kasubbag_uk', nama:'SEPIYANA DWI SUGIHARTATIK, SE., MM', jabatan:'Kepala Sub Bagian Umum dan Kepegawaian', unit:'Sekretariat', nip:'197709012012122001', pangkat:'Penata, III/c', atasanId:'pk_sekretaris', atasanNama:'ERWIN NURDIANSAH, S.E, M.M', atasanJabatan:'Sekretaris BAPPERIDA Kabupaten Lamongan', atasanNIP:'197607062003121007', atasanPangkat:'Pembina Tingkat I',
+    ikuList:[
+      {id:'iku_uk1',sasaran:'Terlaksananya Administrasi Kepegawaian Perangkat Daerah',nama:'Jumlah Laporan Kepegawaian yang Disusun Secara Berkualitas',target:15,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_uk2',sasaran:'Terlaksananya Administrasi Umum Perangkat Daerah',nama:'Jumlah Laporan Persediaan Barang dan Jasa yang Tepat Waktu',target:12,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_uk3',sasaran:'Terlaksananya Pengadaan Barang Milik Daerah',nama:'Jumlah Laporan Pengadaan Barang Milik Daerah',target:12,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_uk4',sasaran:'Terlaksananya Penyediaan Jasa Penunjang Urusan Pemerintah Daerah',nama:'Jumlah Laporan Penyediaan Jasa Penunjang Urusan Pemerintah Daerah',target:24,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_uk5',sasaran:'Terlaksananya Pemeliharaan Barang Milik Daerah',nama:'Jumlah Laporan Pemeliharaan Barang Milik Daerah',target:12,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+    ]},
+  { id:'pk_kasubbag_pek', nama:'MARIA YOURETHA SYLVI, S.E, M.Si', jabatan:'Kepala Sub Bagian Perencanaan, Evaluasi dan Keuangan', unit:'Sekretariat', nip:'197810102006042057', pangkat:'Penata Tingkat I, III/d', atasanId:'pk_sekretaris', atasanNama:'ERWIN NURDIANSAH, S.E, M.M', atasanJabatan:'Sekretaris BAPPERIDA Kabupaten Lamongan', atasanNIP:'197607062003121007', atasanPangkat:'Pembina Tingkat I',
+    ikuList:[
+      {id:'iku_pek1',sasaran:'Tersusunnya Dokumen Perencanaan dan Evaluasi Kinerja secara Tepat Waktu',nama:'Jumlah Dokumen Perencanaan Yang Disusun Tepat Waktu',target:2,satuan:'Dokumen',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_pek2',sasaran:'Tersusunnya Dokumen Perencanaan dan Evaluasi Kinerja secara Tepat Waktu',nama:'Jumlah Dokumen Evaluasi Kinerja Yang Disusun Tepat Waktu',target:11,satuan:'Dokumen',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_pek3',sasaran:'Tersusunnya Dokumen Penganggaran secara Tepat Waktu',nama:'Jumlah Dokumen Penganggaran Yang Disusun Tepat Waktu',target:4,satuan:'Dokumen',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+      {id:'iku_pek4',sasaran:'Tersedianya Laporan Keuangan Perangkat Daerah',nama:'Jumlah Laporan Keuangan yang Disusun Tepat Waktu',target:14,satuan:'Laporan',periodeTarget:['TW I','TW II','TW III','TW IV'],jenis:'kumulatif'},
+    ]},
+];
+
+// ══════════════════════════════════════
+//  KONFIGURASI GOOGLE SHEETS API
+//  Ganti kedua nilai di bawah ini dengan
+//  URL dari Google Apps Script Anda
+// ══════════════════════════════════════
+const API_URL = 'https://script.google.com/macros/s/AKfycbxv4NXxJhX469QpBTPZUBWwaBK0JMoS17WenC-UWFdaQBYAjuIW-ukspJkCINrs_GE/exec';
+
+async function apiGet(sheet) {
+  try {
+    const r = await fetch(API_URL + '?sheet=' + sheet);
+    const d = await r.json();
+    return d.data || [];
+  } catch(e) { console.error('apiGet error:', e); return []; }
+}
+async function apiPost(body) {
+  try {
+    await fetch(API_URL, { method:'POST', body: JSON.stringify(body) });
+  } catch(e) { console.error('apiPost error:', e); }
+}
+async function apiUpsert(sheet, row) { await apiPost({ sheet, action:'upsert', row }); }
+async function apiDelete(sheet, row) { await apiPost({ sheet, action:'delete', row }); }
+
+// ── Simpan satu pejabat + IKU-nya ke Sheets ──
+async function savePejabat(p) {
+  await apiUpsert('PEJABAT', {
+    id:p.id, nama:p.nama, jabatan:p.jabatan, nip:p.nip||'',
+    pangkat:p.pangkat||'', unit:p.unit||'',
+    atasanId:p.atasanId||'', atasanNama:p.atasanNama||'',
+    atasanJabatan:p.atasanJabatan||'', atasanNIP:p.atasanNIP||'',
+    atasanPangkat:p.atasanPangkat||'', updatedAt:new Date().toISOString()
+  });
+}
+async function saveIKU(pejabatId, iku) {
+  await apiUpsert('MASTER_IKU', {
+    id:iku.id, pejabatId, sasaran:iku.sasaran||'', nama:iku.nama,
+    target:iku.target, satuan:iku.satuan,
+    periodeTarget:(iku.periodeTarget||[]).join(','),
+    jenis:iku.jenis, targetPerTW:JSON.stringify(iku.targetPerTW||{})
+  });
+}
+async function saveCapaian(entry) {
+  await apiUpsert('CAPAIAN', {
+    id:entry.id, pejabatId:entry.pejabatId, tw:entry.tw,
+    ikuId:entry.ikuId, realisasi:entry.realisasi||'',
+    targetTW:entry.targetTW||'', pct:entry.pct||'',
+    kendala:entry.kendala||'', catatan:entry.catatan||'',
+    buktiLink:entry.buktiLink||'',
+    files:(entry.files||[]).join(','),
+    timestamp:entry.timestamp,
+    isUmum:entry.ikuId==='__umum__'?'ya':''
+  });
+}
+
+// ══════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════
+let state = { pejabat:[], capaian:[], activeTW:'TW I', uploadedFiles:[] };
+let currentDetailId = null;
+let sessionRole = null;
+let sessionPejabatId = null;
+let sessionTW = null;
+
+async function loadState() {
+  try {
+    const [pejabatRaw, ikuRaw, capaianRaw] = await Promise.all([
+      apiGet('PEJABAT'), apiGet('MASTER_IKU'), apiGet('CAPAIAN')
+    ]);
+
+    // Jika Sheets masih kosong, seed data PK awal
+    if (!pejabatRaw.length) {
+      await seedPKData();
+      return;
+    }
+
+    state.pejabat = pejabatRaw.map(p => ({
+      ...p,
+      ikuList: ikuRaw.filter(i => i.pejabatId === p.id).map(i => ({
+        ...i,
+        target: parseFloat(i.target) || 0,
+        periodeTarget: i.periodeTarget ? i.periodeTarget.split(',').filter(Boolean) : [],
+        targetPerTW: (() => { try { return JSON.parse(i.targetPerTW||'{}'); } catch(e){ return {}; } })()
+      }))
+    }));
+
+    state.capaian = capaianRaw.map(c => ({
+      ...c,
+      realisasi: parseFloat(c.realisasi) || 0,
+      targetTW:  parseFloat(c.targetTW)  || 0,
+      pct:       parseFloat(c.pct)       || 0,
+    }));
+
+  } catch(e) {
+    console.error('Gagal loadState:', e);
+    showToast('⚠️ Gagal memuat data. Periksa koneksi internet.', '#ef4444');
+  }
+}
+
+async function saveState() {
+  // Kompatibilitas — simpan dilakukan per-operasi via savePejabat/saveCapaian
+}
+
+async function seedPKData() {
+  // Seed data PK 2026 ke Google Sheets saat pertama kali dipakai
+  showLoadingOverlay('Inisialisasi data pertama kali ke Google Sheets...');
+  for (const p of PK_DATA_2026) {
+    const pObj = { ...p, ikuList: p.ikuList.map(i=>({...i})) };
+    await savePejabat(pObj);
+    for (const iku of pObj.ikuList) await saveIKU(pObj.id, iku);
+  }
+  // Reload dari Sheets
+  await loadState();
+  hideLoadingOverlay();
+}
+
+// ══════════════════════════════════════
+//  SPLASH
+// ══════════════════════════════════════
+let splashTW = null;
+
+function initSplash() {
+  const sel = document.getElementById('splashPejabat');
+  state.pejabat.forEach(p => {
+    sel.innerHTML += `<option value="${p.id}">${p.nama} — ${p.jabatan}</option>`;
+  });
+}
+
+function setSplashTW(btn, tw) {
+  document.querySelectorAll('.splash-tw-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  splashTW = tw;
+  checkSplashReady();
+}
+function onSplashPejabatChange() { checkSplashReady(); }
+function checkSplashReady() {
+  const hasP = document.getElementById('splashPejabat').value !== '';
+  document.getElementById('splashMasukBtn').disabled = !(hasP && splashTW);
+}
+
+function masukPortal() {
+  const pid = document.getElementById('splashPejabat').value;
+  if (!pid || !splashTW) return;
+  sessionRole = 'pejabat';
+  sessionPejabatId = pid;
+  sessionTW = splashTW;
+  const p = state.pejabat.find(x=>x.id===pid);
+  launchPortal(p.nama, splashTW, false);
+}
+function masukAdmin() {
+  sessionRole = 'admin';
+  sessionPejabatId = null;
+  sessionTW = null;
+  launchPortal('Admin / Pimpinan', '—', true);
+}
+function launchPortal(userName, twLabel, isAdmin) {
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('mainHeader').style.display = 'block';
+  document.getElementById('mainContent').style.display = 'block';
+  document.getElementById('headerUserName').textContent = userName.split(' ').slice(0,2).join(' ');
+  document.getElementById('headerTWName').textContent = twLabel;
+
+  // Show/hide admin tab & add pejabat button
+  document.querySelector('.admin-tab').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('addPejabatBtnWrap').style.display = isAdmin ? 'block' : 'none';
+
+  populateInputDropdowns();
+  populateAtasanDropdowns();
+
+  if(sessionRole==='pejabat'){
+    // Langsung ke halaman input dengan pejabat+TW terkunci
+    showPage('input');
+    setTimeout(()=>loadInputForm(), 150);
+  } else {
+    renderDashboard();
+  }
+}
+function keluarPortal() {
+  sessionRole = null; sessionPejabatId = null; sessionTW = null;
+  document.getElementById('splash').style.display = 'flex';
+  document.getElementById('mainHeader').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'none';
+}
+
+// ══════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>{
+    if(t.getAttribute('onclick')&&t.getAttribute('onclick').includes("'"+name+"'"))t.classList.add('active');
+  });
+  if(name==='dashboard') renderDashboard();
+  if(name==='pejabat') renderPejabatGrid();
+  if(name==='rekap'){populateInputDropdowns();renderRekap();}
+  if(name==='master'){populateAtasanDropdowns();renderMasterList();}
+  if(name==='input'){
+    populateInputDropdowns();
+    if(sessionRole==='pejabat'){
+      document.getElementById('inputSelectPejabat').value=sessionPejabatId;
+      document.getElementById('inputSelectTW').value=sessionTW;
+      loadInputForm();
+    }
+  }
+}
+
+// ══════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+
+// ══════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════
+function showToast(msg,color){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.background=color||'var(--navy)';
+  t.style.opacity='1'; t.style.transform='translateY(0)';
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(8px)';},2800);
+}
+
+// ══════════════════════════════════════
+//  ATASAN DROPDOWNS
+// ══════════════════════════════════════
+function populateAtasanDropdowns() {
+  ['masterAtasan','m_atasan','ep_atasan'].forEach(id=>{
+    const el=document.getElementById(id); if(!el)return;
+    const cur=el.value;
+    el.innerHTML='<option value="">-- Tidak ada --</option>';
+    state.pejabat.forEach(p=>{el.innerHTML+=`<option value="${p.id}">${p.nama} (${p.jabatan})</option>`;});
+    el.value=cur;
+  });
+}
+
+// ══════════════════════════════════════
+//  MASTER — TAMBAH PEJABAT
+// ══════════════════════════════════════
+function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+function buildPejabatObj(nama,jabatan,nip,pangkat,unit,atasanId,id){
+  id=id||genId();
+  const aP=state.pejabat.find(x=>x.id===atasanId);
+  return {id,nama,jabatan,nip,pangkat,unit,atasanId:atasanId||null,
+    atasanNama:aP?aP.nama:'', atasanJabatan:aP?aP.jabatan:'',
+    atasanNIP:aP?aP.nip:'', atasanPangkat:aP?aP.pangkat:'',
+    ikuList:[]};
+}
+
+async function tambahPejabat(){
+  const n=v('masterNama'),j=v('masterJabatan');
+  if(!n||!j){showToast('⚠️ Nama dan jabatan wajib diisi.','#f59e0b');return;}
+  const obj=buildPejabatObj(n,j,v('masterNIP'),v('masterPangkat'),v('masterUnit'),v('masterAtasan'));
+  state.pejabat.push(obj);
+  await savePejabat(obj);
+  ['masterNama','masterJabatan','masterNIP','masterPangkat','masterUnit'].forEach(id=>document.getElementById(id).value='');
+  renderMasterList(); populateAtasanDropdowns(); populateSplash();
+  showToast('✅ Pejabat ditambahkan.','var(--green)');
+}
+async function tambahPejabatModal(){
+  const n=v('m_nama'),j=v('m_jabatan');
+  if(!n||!j){showToast('⚠️ Nama dan jabatan wajib.','#f59e0b');return;}
+  const obj=buildPejabatObj(n,j,v('m_nip'),v('m_pangkat'),v('m_unit'),v('m_atasan'));
+  state.pejabat.push(obj);
+  await savePejabat(obj);
+  closeModal('modalTambahPejabat');
+  renderPejabatGrid(); populateAtasanDropdowns(); populateSplash();
+  showToast('✅ Pejabat ditambahkan.','var(--green)');
+}
+function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
+
+// ── Edit Pejabat ──
+function openEditPejabat(id){
+  const p=state.pejabat.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('editPejabatId').value=id;
+  document.getElementById('ep_nama').value=p.nama;
+  document.getElementById('ep_jabatan').value=p.jabatan;
+  document.getElementById('ep_nip').value=p.nip||'';
+  document.getElementById('ep_pangkat').value=p.pangkat||'';
+  document.getElementById('ep_unit').value=p.unit||'';
+  populateAtasanDropdowns();
+  document.getElementById('ep_atasan').value=p.atasanId||'';
+  openModal('modalEditPejabat');
+}
+async function simpanEditPejabat(){
+  const id=v('editPejabatId');
+  const p=state.pejabat.find(x=>x.id===id);
+  if(!p)return;
+  const n=v('ep_nama'),j=v('ep_jabatan');
+  if(!n||!j){showToast('⚠️ Nama dan jabatan wajib.','#f59e0b');return;}
+  p.nama=n; p.jabatan=j; p.nip=v('ep_nip'); p.pangkat=v('ep_pangkat');
+  p.unit=v('ep_unit');
+  const atasanId=v('ep_atasan');
+  const aP=state.pejabat.find(x=>x.id===atasanId);
+  p.atasanId=atasanId||null;
+  p.atasanNama=aP?aP.nama:''; p.atasanJabatan=aP?aP.jabatan:'';
+  p.atasanNIP=aP?aP.nip:''; p.atasanPangkat=aP?aP.pangkat:'';
+  await savePejabat(p);
+  closeModal('modalEditPejabat');
+  renderMasterList(); renderPejabatGrid(); populateSplash();
+  showToast('✅ Data pejabat diperbarui.','var(--green)');
+}
+
+async function hapusPejabat(id){
+  if(!confirm('Hapus pejabat ini? Semua data capaian terkait juga dihapus.'))return;
+  await apiDelete('PEJABAT', {id});
+  const p=state.pejabat.find(x=>x.id===id);
+  if(p) for(const iku of p.ikuList) await apiDelete('MASTER_IKU',{id:iku.id});
+  const caps=state.capaian.filter(c=>c.pejabatId===id);
+  for(const c of caps) await apiDelete('CAPAIAN',{id:c.id});
+  state.pejabat=state.pejabat.filter(p=>p.id!==id);
+  state.capaian=state.capaian.filter(c=>c.pejabatId!==id);
+  renderMasterList(); populateSplash();
+  showToast('🗑️ Pejabat dihapus.','#ef4444');
+}
+
+function renderMasterList(){
+  const wrap=document.getElementById('masterList');
+  if(!state.pejabat.length){wrap.innerHTML='<div class="empty-state"><div class="icon">🗂️</div><p>Belum ada pejabat.</p></div>';return;}
+  wrap.innerHTML=state.pejabat.map(p=>`
+    <div style="padding:16px 22px;border-bottom:1px solid var(--gray-100);">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:13.5px;">${p.nama}</div>
+          <div style="font-size:11.5px;color:var(--gray-400);">${p.jabatan}${p.nip?' · NIP: '+p.nip:''}${p.pangkat?' · '+p.pangkat:''}</div>
+          ${p.atasanNama?`<div style="font-size:11px;color:var(--gray-400);">Atasan: ${p.atasanNama} (${p.atasanJabatan||''})</div>`:''}
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button class="btn btn-warn btn-sm" onclick="openEditPejabat('${p.id}')">✏️ Edit</button>
+          <button class="btn btn-secondary btn-sm" onclick="openAddIKU('${p.id}')">➕ IKU</button>
+          <button class="btn btn-success btn-sm" onclick="printPejabat('${p.id}')">🖨️</button>
+          <button class="btn btn-danger btn-sm" onclick="hapusPejabat('${p.id}')">🗑️</button>
+        </div>
+      </div>
+      ${p.ikuList.length===0?`<div style="font-size:12px;color:var(--gray-400);font-style:italic;">Belum ada IKU.</div>`
+      :`<div class="table-wrap"><table>
+        <thead><tr><th>No</th><th>Sasaran Strategis</th><th>Nama IKU</th><th>Target</th><th>Satuan</th><th>Periode</th><th>Jenis</th><th>Aksi</th></tr></thead>
+        <tbody>${p.ikuList.map((iku,i)=>`
+          <tr>
+            <td>${i+1}</td>
+            <td style="font-size:11.5px;max-width:160px">${iku.sasaran||'—'}</td>
+            <td style="max-width:220px">${iku.nama}</td>
+            <td style="font-weight:700">${iku.target}</td>
+            <td>${iku.satuan}</td>
+            <td>${(iku.periodeTarget||[]).map(tw=>`<span class="badge badge-blue" style="margin:1px">${tw}</span>`).join('')}</td>
+            <td><span class="badge badge-gray">${iku.jenis}</span></td>
+            <td style="white-space:nowrap">
+              <button class="btn btn-warn btn-sm" onclick="openEditIKU('${p.id}','${iku.id}')">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="hapusIKU('${p.id}','${iku.id}')">🗑️</button>
+            </td>
+          </tr>`).join('')}
+        </tbody></table></div>`}
+    </div>`).join('');
+}
+
+function populateSplash(){
+  const sel=document.getElementById('splashPejabat');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">-- Pilih Pejabat --</option>';
+  state.pejabat.forEach(p=>{sel.innerHTML+=`<option value="${p.id}">${p.nama} — ${p.jabatan}</option>`;});
+  sel.value=cur;
+}
+
+// ══════════════════════════════════════
+//  IKU — TW button toggle (no checkbox conflict)
+// ══════════════════════════════════════
+function toggleTWBtn(btn){btn.classList.toggle('checked');renderTargetPerTWFields();}
+
+function getSelectedTWs(){
+  return Array.from(document.querySelectorAll('#periodeCheckboxGroup .tw-checkbox.checked')).map(b=>b.dataset.tw);
+}
+
+function setTWButtons(periodeTarget){
+  document.querySelectorAll('#periodeCheckboxGroup .tw-checkbox').forEach(b=>{
+    b.classList.toggle('checked',(periodeTarget||[]).includes(b.dataset.tw));
+  });
+  renderTargetPerTWFields();
+}
+
+// Render input target per TW (breakdown) bawah periode selector
+function renderTargetPerTWFields(){
+  const tws=getSelectedTWs();
+  const wrap=document.getElementById('targetPerTWWrap');
+  if(!wrap)return;
+  if(tws.length<=1){wrap.style.display='none';return;}
+  // Baca nilai existing
+  const existingVals={};
+  document.querySelectorAll('.target-tw-input').forEach(inp=>{ existingVals[inp.dataset.tw]=inp.value; });
+  wrap.style.display='block';
+  wrap.innerHTML=`<div style="margin-top:10px;padding:12px;background:var(--gray-50);border-radius:8px;border:1.5px solid var(--gray-200)">
+    <div style="font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:8px">
+      🎯 Target per Triwulan <span style="font-weight:400;color:var(--gray-400)">(opsional — jika kosong, dihitung otomatis sesuai jenis)</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(${tws.length},1fr);gap:10px">
+      ${tws.map(tw=>`
+        <div class="form-group">
+          <label class="form-label">${tw}</label>
+          <input type="number" class="target-tw-input" data-tw="${tw}" step="0.01" placeholder="Auto"
+            value="${existingVals[tw]||''}" style="text-align:center">
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function openAddIKU(pejabatId){
+  document.getElementById('ikuPejabatId').value=pejabatId;
+  document.getElementById('ikuEditId').value='';
+  const p=state.pejabat.find(x=>x.id===pejabatId);
+  document.getElementById('modalIKUTitle').textContent='📋 Tambah IKU — '+(p?p.nama:'');
+  ['ikuSasaran','ikuNama','ikuSatuan'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ikuTarget').value='';
+  document.getElementById('ikuJenis').value='kumulatif';
+  setTWButtons([]);
+  openModal('modalIKU');
+}
+
+function openEditIKU(pejabatId, ikuId){
+  const p=state.pejabat.find(x=>x.id===pejabatId);
+  const iku=p&&p.ikuList.find(x=>x.id===ikuId);
+  if(!iku)return;
+  document.getElementById('ikuPejabatId').value=pejabatId;
+  document.getElementById('ikuEditId').value=ikuId;
+  document.getElementById('modalIKUTitle').textContent='✏️ Edit IKU — '+p.nama;
+  document.getElementById('ikuSasaran').value=iku.sasaran||'';
+  document.getElementById('ikuNama').value=iku.nama;
+  document.getElementById('ikuTarget').value=iku.target;
+  document.getElementById('ikuSatuan').value=iku.satuan;
+  document.getElementById('ikuJenis').value=iku.jenis;
+  setTWButtons(iku.periodeTarget||[]);
+  // Set existing per-TW targets after buttons rendered
+  setTimeout(()=>{
+    if(iku.targetPerTW){
+      document.querySelectorAll('.target-tw-input').forEach(inp=>{
+        if(iku.targetPerTW[inp.dataset.tw]!==undefined) inp.value=iku.targetPerTW[inp.dataset.tw];
+      });
+    }
+  },50);
+  openModal('modalIKU');
+}
+
+async function simpanIKU(){
+  const pejabatId=v('ikuPejabatId');
+  const editId=v('ikuEditId');
+  const sasaran=v('ikuSasaran');
+  const nama=v('ikuNama');
+  const target=parseFloat(document.getElementById('ikuTarget').value);
+  const satuan=v('ikuSatuan');
+  const jenis=document.getElementById('ikuJenis').value;
+  const periodeTarget=getSelectedTWs();
+  if(!nama||isNaN(target)||!satuan||!periodeTarget.length){showToast('⚠️ Lengkapi semua field dan pilih minimal 1 periode.','#f59e0b');return;}
+  const targetPerTW={};
+  document.querySelectorAll('.target-tw-input').forEach(inp=>{
+    const val=parseFloat(inp.value);
+    if(!isNaN(val)&&val>0) targetPerTW[inp.dataset.tw]=val;
+  });
+  const p=state.pejabat.find(x=>x.id===pejabatId);
+  if(!p)return;
+  const ikuData={sasaran,nama,target,satuan,periodeTarget,jenis,targetPerTW};
+  if(editId){
+    const iku=p.ikuList.find(x=>x.id===editId);
+    if(iku){ Object.assign(iku,ikuData); await saveIKU(pejabatId,iku); }
+  } else {
+    const newIku={id:genId(),...ikuData};
+    p.ikuList.push(newIku);
+    await saveIKU(pejabatId,newIku);
+  }
+  renderMasterList(); closeModal('modalIKU');
+  showToast(editId?'✅ IKU diperbarui.':'✅ IKU ditambahkan.','var(--green)');
+}
+
+async function hapusIKU(pejabatId,ikuId){
+  if(!confirm('Hapus IKU ini?'))return;
+  const p=state.pejabat.find(x=>x.id===pejabatId);
+  if(p){
+    p.ikuList=p.ikuList.filter(i=>i.id!==ikuId);
+    state.capaian=state.capaian.filter(c=>!(c.pejabatId===pejabatId&&c.ikuId===ikuId));
+    await apiDelete('MASTER_IKU',{id:ikuId});
+    renderMasterList();
+  }
+  showToast('🗑️ IKU dihapus.','#ef4444');
+}
+
+// ══════════════════════════════════════
+//  INPUT CAPAIAN
+// ══════════════════════════════════════
+function printFromInput(){
+  const pid=document.getElementById('inputSelectPejabat').value;
+  if(pid) printPejabat(pid);
+}
+
+function populateInputDropdowns(){
+  const selP=document.getElementById('inputSelectPejabat');
+  const selR=document.getElementById('rekapSelectPejabat');
+  const curP=selP.value, curR=selR?selR.value:'';
+  selP.innerHTML='<option value="">-- Pilih Pejabat --</option>';
+  if(selR)selR.innerHTML='<option value="">Semua Pejabat</option>';
+  state.pejabat.forEach(p=>{
+    selP.innerHTML+=`<option value="${p.id}">${p.nama} (${p.jabatan})</option>`;
+    if(selR)selR.innerHTML+=`<option value="${p.id}">${p.nama}</option>`;
+  });
+  // Role pejabat: kunci dropdown ke pejabat & TW yang dipilih di splash
+  if(sessionRole==='pejabat'&&sessionPejabatId){
+    selP.value=sessionPejabatId;
+    selP.disabled=true;
+    const selTW=document.getElementById('inputSelectTW');
+    if(sessionTW){selTW.value=sessionTW;selTW.disabled=true;}
+  } else {
+    selP.disabled=false;
+    document.getElementById('inputSelectTW').disabled=false;
+    selP.value=curP;
+  }
+  if(selR)selR.value=curR;
+}
+
+const TW_ORDER=['TW I','TW II','TW III','TW IV'];
+
+function getTargetTW(iku,tw){
+  // 1. Manual per-TW override
+  if(iku.targetPerTW&&iku.targetPerTW[tw]!==undefined) return iku.targetPerTW[tw];
+  // 2. Jenis manual tapi tidak ada nilai — fallback ke target tahunan
+  if(iku.jenis==='manual') return iku.target;
+  // 3. Kumulatif
+  const sorted=[...(iku.periodeTarget||[])].sort((a,b)=>TW_ORDER.indexOf(a)-TW_ORDER.indexOf(b));
+  if(iku.jenis==='kumulatif'&&sorted.length>1){const idx=sorted.indexOf(tw);if(idx>=0)return iku.target*(idx+1)/sorted.length;}
+  return iku.target;
+}
+
+function loadInputForm(){
+  const pejabatId=document.getElementById('inputSelectPejabat').value;
+  const tw=document.getElementById('inputSelectTW').value;
+  const wrap=document.getElementById('inputFormWrap');
+  const printBtnWrap=document.getElementById('inputPrintBtnWrap');
+  if(!pejabatId||!tw){wrap.style.display='none';if(printBtnWrap)printBtnWrap.style.display='none';return;}
+  const p=state.pejabat.find(x=>x.id===pejabatId);
+  if(!p||!p.ikuList.length){wrap.style.display='none';showToast('⚠️ Pejabat ini belum memiliki IKU.','#f59e0b');return;}
+  wrap.style.display='block';
+  const listEl=document.getElementById('ikuFormList');
+  listEl.innerHTML='';
+
+  // Jika role pejabat: hanya tampilkan IKU yang jatuh tempo di TW ini
+  const isSessionPejabat=(sessionRole==='pejabat');
+  const ikuToShow=isSessionPejabat
+    ? p.ikuList.filter(iku=>(iku.periodeTarget||[]).includes(tw))
+    : p.ikuList;
+
+  if(isSessionPejabat&&ikuToShow.length===0){
+    listEl.innerHTML='<div class="empty-state"><div class="icon">📋</div><p>Tidak ada IKU yang jatuh tempo pada '+tw+'.</p></div>';
+  }
+
+  ikuToShow.forEach(iku=>{
+    const isRel=(iku.periodeTarget||[]).includes(tw);
+    const ec=state.capaian.find(c=>c.pejabatId===pejabatId&&c.tw===tw&&c.ikuId===iku.id);
+    const targetTW=getTargetTW(iku,tw);
+    const sorted=[...(iku.periodeTarget||[])].sort((a,b)=>TW_ORDER.indexOf(a)-TW_ORDER.indexOf(b));
+
+    // Hanya tampilkan yang relevan untuk role pejabat (sudah difilter di ikuToShow)
+    // Untuk admin: tampilkan semua tapi yang tidak relevan sebagai info
+    if(isSessionPejabat&&!isRel) return; // skip non-relevant for pejabat role
+
+    listEl.innerHTML+=`
+    <div class="iku-item">
+      <div class="iku-item-header">
+        <div>
+          <div class="iku-item-title">${iku.nama}</div>
+          <div style="font-size:11px;color:var(--gray-400);margin-top:2px;">
+            ${iku.sasaran?`<em>${iku.sasaran}</em> &nbsp;·&nbsp;`:''}
+            Target Tahunan: <strong>${iku.target} ${iku.satuan}</strong> &nbsp;·&nbsp;
+            Target ${tw}: <strong>${isRel?targetTW.toFixed(2):'—'} ${iku.satuan}</strong> &nbsp;·&nbsp;
+            Periode: <strong>${sorted.join(', ')}</strong> &nbsp;·&nbsp; <strong>${iku.jenis}</strong>
+          </div>
+        </div>
+        ${isRel?`<span class="badge badge-blue">⏳ Jatuh tempo ${tw}</span>`:`<span class="badge badge-gray">Info saja</span>`}
+      </div>
+      ${isRel?`
+      <div class="iku-item-body">
+        <div class="form-grid cols-3">
+          <div class="form-group"><label class="form-label">Target ${tw}</label>
+            <input type="number" readonly value="${targetTW.toFixed(2)}" style="background:var(--gray-50);color:var(--gray-600)"></div>
+          <div class="form-group"><label class="form-label">Realisasi <span class="req">*</span></label>
+            <input type="number" id="real_${iku.id}" step="0.01" placeholder="Nilai realisasi" value="${ec?ec.realisasi:''}"
+              oninput="hitungCapaian('${iku.id}',${targetTW})"></div>
+          <div class="form-group"><label class="form-label">% Capaian</label>
+            <input type="text" id="pct_${iku.id}" readonly placeholder="—" style="background:var(--gray-50);font-weight:800;font-size:14px;"></div>
+        </div>
+        <div class="form-group" style="margin-top:10px"><label class="form-label">Keterangan / Kendala</label>
+          <textarea id="kend_${iku.id}" rows="2" placeholder="Kendala, faktor pendukung...">${ec?ec.kendala:''}</textarea></div>
+        ${ec?`<div style="margin-top:7px"><span class="badge badge-green">✅ Sudah pernah diisi — ${new Date(ec.timestamp).toLocaleDateString('id-ID')}</span></div>`:''}
+      </div>`:`<div class="iku-item-body"><div style="font-size:12.5px;color:var(--gray-400);font-style:italic;">
+        IKU ini tidak dijadwalkan pada ${tw}. Periode target: <strong>${sorted.join(', ')}</strong>.</div></div>`}
+    </div>`;
+    if(isRel&&ec)setTimeout(()=>hitungCapaian(iku.id,targetTW),50);
+  });
+
+  const cat=state.capaian.find(c=>c.pejabatId===pejabatId&&c.tw===tw&&c.ikuId==='__umum__');
+  document.getElementById('inputCatatanUmum').value=cat?cat.catatan||'':'';
+  document.getElementById('inputBuktiLink').value=cat?cat.buktiLink||'':'';
+  state.uploadedFiles=[]; document.getElementById('uploadedFilesList').innerHTML='';
+
+  // Tandai buktiLink wajib/opsional berdasarkan ada tidaknya IKU jatuh tempo di TW ini
+  const adaIKUJatuhTempo=p.ikuList.some(i=>(i.periodeTarget||[]).includes(tw));
+  const lblBukti=document.getElementById('buktiLinkLabel');
+  const helpBukti=document.getElementById('buktiLinkHelper');
+  if(lblBukti){
+    lblBukti.innerHTML=adaIKUJatuhTempo
+      ?'Link Bukti Dukung <span class="req">*</span>'
+      :'Link Bukti Dukung <span style="font-weight:400;color:var(--gray-400)">(opsional)</span>';
+  }
+  if(helpBukti){
+    helpBukti.textContent=adaIKUJatuhTempo
+      ?'Wajib diisi. Masukkan link Google Drive atau platform lain yang berisi dokumen bukti dukung.'
+      :'Opsional. Isi jika ada dokumen pendukung untuk periode ini.';
+  }
+
+  // Tampilkan tombol cetak jika ada data IKU tersimpan ATAU ada catatan/bukti tersimpan
+  if(printBtnWrap){
+    const adaCapaian=p.ikuList.filter(i=>(i.periodeTarget||[]).includes(tw))
+      .some(i=>state.capaian.find(c=>c.pejabatId===pejabatId&&c.tw===tw&&c.ikuId===i.id));
+    const adaCatatan=state.capaian.find(c=>c.pejabatId===pejabatId&&c.tw===tw&&c.ikuId==='__umum__'&&(c.catatan||c.buktiLink));
+    printBtnWrap.style.display=(adaCapaian||adaCatatan)?'':'none';
+  }
+}
+
+function hitungCapaian(ikuId,targetTW){
+  const r=document.getElementById('real_'+ikuId);
+  const p=document.getElementById('pct_'+ikuId);
+  if(!r||!p)return;
+  const real=parseFloat(r.value);
+  if(isNaN(real)||targetTW<=0){p.value='—';p.style.color='var(--gray-400)';return;}
+  const pct=(real/targetTW)*100;
+  p.value=pct.toFixed(1)+'%';
+  p.style.color=pct>=100?'var(--green)':pct>=80?'var(--orange)':'var(--red)';
+}
+
+async function simpanCapaian(){
+  const pid=document.getElementById('inputSelectPejabat').value;
+  const tw=document.getElementById('inputSelectTW').value;
+  if(!pid||!tw){showToast('⚠️ Pilih pejabat dan triwulan.','#f59e0b');return;}
+  const p=state.pejabat.find(x=>x.id===pid);
+  if(!p)return;
+  const link=document.getElementById('inputBuktiLink').value.trim();
+  const adaIKUJatuhTempo=p.ikuList.some(i=>(i.periodeTarget||[]).includes(tw));
+  if(adaIKUJatuhTempo&&!link){
+    showToast('⚠️ Link bukti dukung wajib diisi.','#f59e0b');
+    document.getElementById('inputBuktiLink').focus();
+    return;
+  }
+
+  showToast('⏳ Menyimpan data...','var(--blue)');
+  let saved=0;
+
+  for(const iku of p.ikuList){
+    if(!(iku.periodeTarget||[]).includes(tw))continue;
+    const r=document.getElementById('real_'+iku.id);
+    if(!r)continue;
+    const real=parseFloat(r.value);
+    if(isNaN(real))continue;
+    const targetTW=getTargetTW(iku,tw);
+    const pct=targetTW>0?(real/targetTW)*100:0;
+    const kend=document.getElementById('kend_'+iku.id);
+    // Gunakan ID lama jika sudah ada (upsert), buat baru jika belum
+    const existing=state.capaian.find(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId===iku.id);
+    const entry={id:existing?existing.id:genId(),pejabatId:pid,tw,ikuId:iku.id,
+      realisasi:real,targetTW,pct,kendala:kend?kend.value:'',
+      timestamp:new Date().toISOString(),files:state.uploadedFiles.map(f=>f.name)};
+    const idx=state.capaian.findIndex(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId===iku.id);
+    if(idx>=0)state.capaian[idx]=entry;else state.capaian.push(entry);
+    await saveCapaian(entry);
+    saved++;
+  }
+
+  // Simpan catatan & bukti dukung umum
+  const cat=document.getElementById('inputCatatanUmum').value;
+  const existingU=state.capaian.find(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId==='__umum__');
+  const eu={id:existingU?existingU.id:genId(),pejabatId:pid,tw,ikuId:'__umum__',
+    catatan:cat,buktiLink:link,files:state.uploadedFiles.map(f=>f.name),
+    timestamp:new Date().toISOString()};
+  const iu=state.capaian.findIndex(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId==='__umum__');
+  if(iu>=0)state.capaian[iu]=eu;else state.capaian.push(eu);
+  await saveCapaian(eu);
+
+  showToast(`✅ ${saved} IKU berhasil disimpan ke Google Sheets.`,'var(--green)');
+  const printWrap=document.getElementById('inputPrintBtnWrap');
+  if(printWrap) printWrap.style.display='';
+  loadInputForm();
+}
+
+function handleFileUpload(e){
+  Array.from(e.target.files).forEach(f=>{if(!state.uploadedFiles.find(x=>x.name===f.name))state.uploadedFiles.push({name:f.name,size:f.size});});
+  renderUploadedFiles();
+}
+function renderUploadedFiles(){
+  document.getElementById('uploadedFilesList').innerHTML=state.uploadedFiles.map((f,i)=>
+    `<div class="file-chip">📄 ${f.name} <button onclick="removeFile(${i})">✕</button></div>`).join('');
+}
+function removeFile(i){state.uploadedFiles.splice(i,1);renderUploadedFiles();}
+
+// ══════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════
+let currentTW='TW I';
+function setActiveTW(btn,tw){
+  document.querySelectorAll('.tw-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); currentTW=tw; renderDashboard();
+}
+function renderDashboard(){
+  const tw=currentTW;
+  document.getElementById('dashTWLabel').textContent=tw;
+  const total=state.pejabat.length;
+  document.getElementById('statTotal').textContent=total;
+  const sudah=state.pejabat.filter(p=>{
+    const rel=p.ikuList.filter(i=>(i.periodeTarget||[]).includes(tw));
+    return rel.length&&rel.some(i=>state.capaian.find(c=>c.pejabatId===p.id&&c.tw===tw&&c.ikuId===i.id));
+  }).length;
+  document.getElementById('statSudah').textContent=sudah;
+  document.getElementById('statBelum').textContent=total-sudah;
+  const allPct=[];
+  state.pejabat.forEach(p=>state.capaian.filter(c=>c.pejabatId===p.id&&c.tw===tw&&c.ikuId!=='__umum__').forEach(c=>allPct.push(c.pct)));
+  document.getElementById('statCapaian').textContent=allPct.length?(allPct.reduce((a,b)=>a+b,0)/allPct.length).toFixed(1)+'%':'—';
+  const wrap=document.getElementById('dashboardTable');
+  if(!total){wrap.innerHTML='<div class="empty-state"><div class="icon">📂</div><p>Belum ada data pejabat.</p></div>';return;}
+  wrap.innerHTML=`<div class="table-wrap"><table><thead><tr>
+    <th>Pejabat</th><th>Jabatan</th><th>IKU</th><th>Jatuh Tempo</th><th>Sudah Input</th><th>Rata-rata Capaian</th><th>Status</th><th>Aksi</th>
+  </tr></thead><tbody>${state.pejabat.map(p=>{
+    const rel=p.ikuList.filter(i=>(i.periodeTarget||[]).includes(tw));
+    const caps=state.capaian.filter(c=>c.pejabatId===p.id&&c.tw===tw&&c.ikuId!=='__umum__');
+    const avg=caps.length?caps.reduce((a,b)=>a+b.pct,0)/caps.length:null;
+    const st=avg===null?'belum':avg>=100?'tercapai':avg>=80?'hampir':'kurang';
+    const bm={belum:'badge-gray',tercapai:'badge-green',hampir:'badge-yellow',kurang:'badge-red'};
+    const lm={belum:'Belum Input',tercapai:'✅ Tercapai',hampir:'⚠️ Hampir',kurang:'❌ Kurang'};
+    return `<tr>
+      <td><strong>${p.nama}</strong></td>
+      <td style="font-size:12px;color:var(--gray-600)">${p.jabatan}</td>
+      <td>${p.ikuList.length}</td><td>${rel.length}</td>
+      <td>${caps.length} / ${rel.length}</td>
+      <td>${avg!==null?`<div style="display:flex;align-items:center;gap:7px"><div class="progress-wrap" style="flex:1;min-width:70px"><div class="progress-bar ${st==='tercapai'?'green':st==='hampir'?'orange':'red'}" style="width:${Math.min(avg,100)}%"></div></div><span style="font-weight:800;font-size:12.5px">${avg.toFixed(1)}%</span></div>`:'<span style="color:var(--gray-400)">—</span>'}</td>
+      <td><span class="badge ${bm[st]}">${lm[st]}</span></td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn btn-secondary btn-sm" onclick="showDetailPejabat('${p.id}')">🔍 Detail</button>
+      </div></td>
+    </tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+
+// ══════════════════════════════════════
+//  PEJABAT GRID
+// ══════════════════════════════════════
+function renderPejabatGrid(){
+  const grid=document.getElementById('pejabatGrid');
+  if(!state.pejabat.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="icon">👤</div><p>Belum ada pejabat.</p></div>';return;}
+  grid.innerHTML=state.pejabat.map(p=>{
+    const all=state.capaian.filter(c=>c.pejabatId===p.id&&c.ikuId!=='__umum__');
+    const avg=all.length?all.reduce((a,b)=>a+b.pct,0)/all.length:null;
+    const ini=p.nama.split(' ').filter(w=>w).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+    return `<div class="pejabat-card" onclick="showDetailPejabat('${p.id}')">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+        <div class="pejabat-avatar">${ini}</div>
+        <div><div class="pejabat-name">${p.nama}</div><div class="pejabat-jabatan">${p.jabatan}</div></div>
+      </div>
+      <div class="pejabat-stats">
+        <div class="pejabat-stat"><div class="val">${p.ikuList.length}</div><div class="lbl">IKU</div></div>
+        <div class="pejabat-stat"><div class="val">${all.length}</div><div class="lbl">Input</div></div>
+        <div class="pejabat-stat"><div class="val">${avg!==null?avg.toFixed(1)+'%':'—'}</div><div class="lbl">Rata Capaian</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════
+//  DETAIL PEJABAT
+// ══════════════════════════════════════
+function showDetailPejabat(pid){
+  currentDetailId=pid;
+  const p=state.pejabat.find(x=>x.id===pid);
+  if(!p)return;
+  document.getElementById('detailPejabatTitle').textContent='📋 '+p.nama+' — '+p.jabatan;
+  let html=`<div style="margin-bottom:14px;padding:10px 14px;background:var(--gray-50);border-radius:9px;font-size:12.5px;">
+    <strong>NIP:</strong> ${p.nip||'—'} &nbsp;|&nbsp; <strong>Pangkat:</strong> ${p.pangkat||'—'}
+    ${p.atasanNama?`<br><strong>Atasan:</strong> ${p.atasanNama} — ${p.atasanJabatan||''}`:''}
+  </div>`;
+  TW_ORDER.forEach(tw=>{
+    const rel=p.ikuList.filter(i=>(i.periodeTarget||[]).includes(tw));
+    if(!rel.length)return;
+    const caps=state.capaian.filter(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId!=='__umum__');
+    const cat=state.capaian.find(c=>c.pejabatId===pid&&c.tw===tw&&c.ikuId==='__umum__');
+    const avg=caps.length?caps.reduce((a,b)=>a+b.pct,0)/caps.length:null;
+    html+=`<div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <strong style="font-family:'Sora',sans-serif;color:var(--navy)">${tw}</strong>
+        ${avg!==null?`<span style="font-size:20px;font-weight:800;color:${avg>=100?'var(--green)':avg>=80?'var(--orange)':'var(--red)'}">${avg.toFixed(1)}%</span>`:`<span class="badge badge-gray">Belum Input</span>`}
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Sasaran</th><th>IKU</th><th>Target ${tw}</th><th>Realisasi</th><th>%</th><th>Status</th><th>Kendala</th></tr></thead>
+        <tbody>${rel.map(iku=>{
+          const c=caps.find(x=>x.ikuId===iku.id);
+          const pct=c?c.pct:null;
+          const st=pct===null?'belum':pct>=100?'tercapai':pct>=80?'hampir':'kurang';
+          const bm={belum:'badge-gray',tercapai:'badge-green',hampir:'badge-yellow',kurang:'badge-red'};
+          return `<tr>
+            <td style="font-size:11.5px;max-width:140px">${iku.sasaran||'—'}</td>
+            <td>${iku.nama}</td>
+            <td>${c?c.targetTW.toFixed(2):iku.target} ${iku.satuan}</td>
+            <td>${c?c.realisasi+' '+iku.satuan:'—'}</td>
+            <td style="font-weight:800">${pct!==null?pct.toFixed(1)+'%':'—'}</td>
+            <td><span class="badge ${bm[st]}">${pct!==null?(pct>=100?'✅ Tercapai':pct>=80?'⚠️ Hampir':'❌ Kurang'):'Belum'}</span></td>
+            <td style="font-size:11.5px;color:var(--gray-600);max-width:150px">${c&&c.kendala?c.kendala:'—'}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>
+      ${cat&&cat.catatan?`<div class="alert alert-info" style="margin-top:7px;font-size:12px"><strong>Catatan:</strong> ${cat.catatan}</div>`:''}
+      ${cat&&cat.buktiLink?`<div style="font-size:11.5px;color:var(--gray-400);margin-top:4px">🔗 <a href="${cat.buktiLink}" target="_blank">${cat.buktiLink}</a></div>`:''}
+    </div>`;
+  });
+  document.getElementById('detailPejabatBody').innerHTML=html;
+  openModal('modalDetailPejabat');
+}
+
+// ══════════════════════════════════════
+//  REKAP
+// ══════════════════════════════════════
+function renderRekap(){
+  populateInputDropdowns();
+  const filterTW=document.getElementById('rekapSelectTW').value;
+  const filterP=document.getElementById('rekapSelectPejabat').value;
+  const filterSt=document.getElementById('rekapSelectStatus').value;
+  const tbody=document.getElementById('rekapTableBody');
+  let rows=[];
+  state.pejabat.forEach(p=>{
+    if(filterP&&p.id!==filterP)return;
+    p.ikuList.forEach(iku=>{
+      (iku.periodeTarget||[]).forEach(tw=>{
+        if(filterTW&&tw!==filterTW)return;
+        const c=state.capaian.find(x=>x.pejabatId===p.id&&x.tw===tw&&x.ikuId===iku.id);
+        const pct=c?c.pct:null;
+        const st=pct===null?'belum':pct>=100?'tercapai':pct>=80?'hampir':'kurang';
+        if(filterSt&&filterSt!==st)return;
+        rows.push({p,iku,tw,c,pct,st});
+      });
+    });
+  });
+  rows.sort((a,b)=>a.p.nama.localeCompare(b.p.nama)||TW_ORDER.indexOf(a.tw)-TW_ORDER.indexOf(b.tw));
+  if(!rows.length){tbody.innerHTML='<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--gray-400)">Tidak ada data.</td></tr>';return;}
+  const bm={belum:'badge-gray',tercapai:'badge-green',hampir:'badge-yellow',kurang:'badge-red'};
+  const lm={belum:'Belum',tercapai:'✅ Tercapai',hampir:'⚠️ Hampir',kurang:'❌ Kurang'};
+  tbody.innerHTML=rows.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><strong>${r.p.nama}</strong><br><span style="font-size:11px;color:var(--gray-400)">${r.p.jabatan}</span></td>
+    <td style="font-size:11.5px;max-width:150px">${r.iku.sasaran||'—'}</td>
+    <td style="font-size:12px">${r.iku.nama}</td>
+    <td>${r.iku.satuan}</td><td><strong>${r.iku.target}</strong></td>
+    <td><strong>${r.tw}</strong></td>
+    <td>${r.c?r.c.realisasi:'—'}</td>
+    <td style="font-weight:800;color:${r.pct===null?'var(--gray-400)':r.pct>=100?'var(--green)':r.pct>=80?'var(--orange)':'var(--red)'}">
+      ${r.pct!==null?r.pct.toFixed(1)+'%':'—'}</td>
+    <td><span class="badge ${bm[r.st]}">${lm[r.st]}</span></td>
+    <td style="font-size:11.5px;color:var(--gray-600);max-width:160px">${r.c&&r.c.kendala?r.c.kendala:'—'}</td>
+  </tr>`).join('');
+}
+
+function exportCSV(){
+  const hdrs=['No','Nama','Jabatan','NIP','Sasaran','IKU','Satuan','Target','TW','Target TW','Realisasi','% Capaian','Status','Kendala','Timestamp'];
+  let rows=[hdrs],i=1;
+  state.pejabat.forEach(p=>{
+    p.ikuList.forEach(iku=>{
+      (iku.periodeTarget||[]).forEach(tw=>{
+        const c=state.capaian.find(x=>x.pejabatId===p.id&&x.tw===tw&&x.ikuId===iku.id);
+        const pct=c?c.pct.toFixed(1)+'%':'—';
+        const st=c?(c.pct>=100?'Tercapai':c.pct>=80?'Hampir':'Kurang'):'Belum';
+        rows.push([i++,p.nama,p.jabatan,p.nip||'',iku.sasaran||'',iku.nama,iku.satuan,iku.target,tw,c?c.targetTW.toFixed(2):'—',c?c.realisasi:'—',pct,st,c?c.kendala||'—':'—',c?c.timestamp:'—']);
+      });
+    });
+  });
+  const csv=rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=`rekap_kinerja_bapperida_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click(); showToast('✅ CSV diunduh.','var(--green)');
+}
+
+// ══════════════════════════════════════
+//  PRINT / CETAK
+// ══════════════════════════════════════
+function printPejabat(pid){
+  const p=state.pejabat.find(x=>x.id===pid);
+  if(!p)return;
+  currentDetailId=pid;
+
+  // Set default tanggal hari ini
+  const today=new Date();
+  const yyyy=today.getFullYear();
+  const mm=String(today.getMonth()+1).padStart(2,'0');
+  const dd=String(today.getDate()).padStart(2,'0');
+  document.getElementById('printTanggal').value=`${yyyy}-${mm}-${dd}`;
+
+  buildPrintPreview(pid);
+  openModal('modalPrint');
+}
+
+// Rebuild preview when date changes
+document.getElementById('printTanggal').addEventListener('change',()=>{
+  if(currentDetailId) buildPrintPreview(currentDetailId);
+});
+
+function buildPrintPreview(pid){
+  const p=state.pejabat.find(x=>x.id===pid);
+  if(!p)return;
+
+  // Parse tanggal dari input
+  const tglVal=document.getElementById('printTanggal').value;
+  let tglStr='—';
+  if(tglVal){
+    const d=new Date(tglVal);
+    const bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    tglStr=`${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  // Sasaran map
+  const sasMap={};
+  p.ikuList.forEach(iku=>{const k=iku.sasaran||'—';if(!sasMap[k])sasMap[k]=[];sasMap[k].push(iku);});
+
+  // Build rows
+  let rows='';
+  let no=1;
+  Object.entries(sasMap).forEach(([sas,ikuArr])=>{
+    ikuArr.forEach((iku,ii)=>{
+      const B='border:1px solid #000;padding:4px 3px;text-align:center;font-size:8pt;';
+      const twTgts=TW_ORDER.map(tw=>{
+        if(!(iku.periodeTarget||[]).includes(tw))return `<td style="${B}background:#f5f5f5;color:#999">—</td>`;
+        return `<td style="${B}">${getTargetTW(iku,tw).toFixed(2)}</td>`;
+      }).join('');
+      const twReal=TW_ORDER.map(tw=>{
+        const c=state.capaian.find(x=>x.pejabatId===pid&&x.tw===tw&&x.ikuId===iku.id);
+        return `<td style="${B}">${c?c.realisasi:'—'}</td>`;
+      }).join('');
+      const twCap=TW_ORDER.map(tw=>{
+        const c=state.capaian.find(x=>x.pejabatId===pid&&x.tw===tw&&x.ikuId===iku.id);
+        const pct=c?c.pct:null;
+        const clr=pct===null?'':pct>=100?'color:#166534;font-weight:bold':pct>=80?'color:#92400e;font-weight:bold':'color:#991b1b;font-weight:bold';
+        return `<td style="${B}${clr}">${pct!==null?pct.toFixed(1)+'%':'—'}</td>`;
+      }).join('');
+      const ket=TW_ORDER.map(tw=>{
+        const isRel=(iku.periodeTarget||[]).includes(tw);
+        const c=state.capaian.find(x=>x.pejabatId===pid&&x.tw===tw&&x.ikuId===iku.id);
+        const cat=state.capaian.find(x=>x.pejabatId===pid&&x.tw===tw&&x.ikuId==='__umum__');
+        // TW dengan realisasi: tampilkan kendala IKU
+        if(isRel&&c&&(c.kendala||'').trim()) return `[${tw}] ${c.kendala.trim()}`;
+        // TW tanpa target IKU ini: tampilkan catatan umum pejabat TW tersebut
+        if(!isRel&&cat&&(cat.catatan||'').trim()) return `[${tw}] ${cat.catatan.trim()}`;
+        return '';
+      }).filter(Boolean).join('\n')||'—';
+
+      // Bukti dukung: kumpulkan semua link unik dari semua TW
+      const linkArr=TW_ORDER.map(tw=>{
+        const cat=state.capaian.find(x=>x.pejabatId===pid&&x.tw===tw&&x.ikuId==='__umum__');
+        return cat&&(cat.buktiLink||'').trim()?cat.buktiLink.trim():'';
+      }).filter(Boolean);
+      const link=[...new Set(linkArr)].join('\n')||'—';
+
+      const sasCell=ii===0?`<td rowspan="${ikuArr.length}" style="vertical-align:top;text-align:left;border:1px solid #000;padding:4px 5px;font-size:8pt">${sas}</td>`:'';
+      rows+=`<tr>
+        <td style="text-align:center;border:1px solid #000;padding:3px 4px;font-size:8pt">${no++}</td>
+        ${sasCell}
+        <td style="text-align:left;border:1px solid #000;padding:4px 5px;font-size:8pt">${iku.nama}<br><span style="color:#666;font-size:7.5pt">Target: ${iku.target} ${iku.satuan} | ${iku.jenis}</span></td>
+        ${twTgts}${twReal}${twCap}
+        <td style="text-align:left;border:1px solid #000;padding:4px 5px;font-size:7.5pt;white-space:pre-wrap;vertical-align:top">${ket}</td>
+        <td style="text-align:left;border:1px solid #000;padding:4px 5px;font-size:7.5pt;word-break:break-all;white-space:pre-wrap;vertical-align:top">${link}</td>
+      </tr>`;
+    });
+  });
+
+  // Atasan info
+  const atasanNama=p.atasanNama||'—';
+  const atasanJabatan=p.atasanJabatan||'—';
+  const atasanPangkat=p.atasanPangkat||'—';
+  const atasanNIP=p.atasanNIP||'—';
+
+  const html=`
+  <div style="font-family:Arial,sans-serif;font-size:10pt;color:#000;line-height:1.4">
+    <div style="text-align:center;font-weight:bold;font-size:12pt;line-height:1.8;margin-bottom:14px">
+      PENGUKURAN KINERJA<br>
+      BADAN PERENCANAAN PEMBANGUNAN, RISET DAN INOVASI DAERAH<br>
+      KABUPATEN LAMONGAN<br>
+      TAHUN 2026
+    </div>
+
+    <table style="width:100%;border:none;margin-bottom:12px;font-size:10pt">
+      <tr><td style="border:none;width:14%;padding:2px 0;font-weight:bold">Nama</td><td style="border:none;width:2%">:</td><td style="border:none">${p.nama}</td></tr>
+      <tr><td style="border:none;padding:2px 0;font-weight:bold">Jabatan</td><td style="border:none">:</td><td style="border:none">${p.jabatan}</td></tr>
+      <tr><td style="border:none;padding:2px 0;font-weight:bold">Pangkat / Gol.</td><td style="border:none">:</td><td style="border:none">${p.pangkat||'—'}</td></tr>
+      <tr><td style="border:none;padding:2px 0;font-weight:bold">NIP</td><td style="border:none">:</td><td style="border:none">${p.nip||'—'}</td></tr>
+      <tr><td style="border:none;padding:2px 0;font-weight:bold">Unit Kerja</td><td style="border:none">:</td><td style="border:none">BAPPERIDA Kabupaten Lamongan</td></tr>
+    </table>
+
+    <table style="width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:14px">
+      <thead>
+        <tr>
+          <th rowspan="2" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center;width:26px">NO</th>
+          <th rowspan="2" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Sasaran Strategis</th>
+          <th rowspan="2" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Indikator Kinerja</th>
+          <th colspan="4" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Target</th>
+          <th colspan="4" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Realisasi</th>
+          <th colspan="4" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Capaian</th>
+          <th rowspan="2" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Keterangan</th>
+          <th rowspan="2" style="background:#bdd7ee;border:1px solid #000;padding:5px 4px;text-align:center">Bukti Dukung (Link)</th>
+        </tr>
+        <tr>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW I</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW II</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW III</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW IV</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW I</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW II</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW III</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW IV</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW I</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW II</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW III</th>
+          <th style="background:#bdd7ee;border:1px solid #000;padding:4px 3px;text-align:center">TW IV</th>
+        </tr>
+      </thead>
+      <tbody>${rows||'<tr><td colspan="17" style="text-align:center;padding:20px;border:1px solid #000">Belum ada IKU</td></tr>'}</tbody>
+    </table>
+
+    <div style="font-size:9pt;font-style:italic;color:#444;margin-bottom:4px">Catatan Atasan Langsung:</div>
+    <div style="border:1px solid #000;min-height:70px;margin-bottom:16px;padding:8px;font-size:9pt"></div>
+
+    <table style="width:100%;border:none;margin-top:10px;font-size:9.5pt">
+      <tr>
+        <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 20px 0 0">
+          <div>Atasan Langsung,</div>
+          <div style="font-weight:bold;margin-top:2px">${atasanJabatan}</div>
+          <div style="height:60px"></div>
+          <div style="display:inline-block;border-bottom:1px solid #000;padding-bottom:1px;min-width:180px;font-weight:bold">${atasanNama}</div>
+          <div style="font-size:8.5pt;margin-top:3px">${atasanPangkat}</div>
+          <div style="font-size:8.5pt">NIP. ${atasanNIP}</div>
+        </td>
+        <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 0 0 20px">
+          <div>Lamongan, ${tglStr}</div>
+          <div style="font-weight:bold;margin-top:2px">${p.jabatan}</div>
+          <div style="height:60px"></div>
+          <div style="display:inline-block;border-bottom:1px solid #000;padding-bottom:1px;min-width:180px;font-weight:bold">${p.nama}</div>
+          <div style="font-size:8.5pt;margin-top:3px">${p.pangkat||'—'}</div>
+          <div style="font-size:8.5pt">NIP. ${p.nip||'—'}</div>
+        </td>
+      </tr>
+    </table>
+  </div>`;
+
+  document.getElementById('printPreviewContent').innerHTML=html;
+}
+
+function doPrint(){
+  const content=document.getElementById('printPreviewContent').innerHTML;
+  const win=window.open('','_blank','width=1200,height=850');
+  win.document.write(`<!DOCTYPE html><html><head>
+<meta charset="UTF-8">
+<title>Pengukuran Kinerja BAPPERIDA Lamongan 2026</title>
+<style>
+  body{font-family:Arial,sans-serif;font-size:10pt;color:#000;margin:12mm 12mm 12mm 18mm;}
+  table{border-collapse:collapse;width:100%;}
+  td,th{border:1px solid #000 !important;}
+  @media print{
+    @page{size:A4 landscape;margin:10mm 12mm;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head><body>${content}</body></html>`);
+  win.document.close(); win.focus();
+  setTimeout(()=>win.print(),600);
+}
+
+// ══════════════════════════════════════
+//  LOADING OVERLAY
+// ══════════════════════════════════════
+function showLoadingOverlay(msg) {
+  document.getElementById('loadingOverlay').style.display = 'flex';
+  document.getElementById('loadingMsg').textContent = msg || 'Memuat data...';
+}
+function hideLoadingOverlay() {
+  document.getElementById('loadingOverlay').style.display = 'none';
+}
+
+// ══════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════
+showLoadingOverlay('⏳ Memuat data dari Google Sheets...');
+loadState().then(() => {
+  hideLoadingOverlay();
+  initSplash();
+});
+</script>
+</body>
+</html>
